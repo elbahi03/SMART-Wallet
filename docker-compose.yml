@@ -7,7 +7,7 @@ services:
     ports:
       - "8080:80"
     volumes:
-      - ./src:/var/www/html
+      - ./:/var/www/html
     depends_on:
       - mysql
 
@@ -24,7 +24,8 @@ services:
       - "3306:3306"
     volumes:
       - mysql_data:/var/lib/mysql
-      - ./database:/docker-entrypoint-initdb.d
+      - ./database/database.sql:/docker-entrypoint-initdb.d/01-database.sql
+      - ./database/data.sql:/docker-entrypoint-initdb.d/02-data.sql
 
   #  Boîte 3 : phpMyAdmin (interface pour voir la base)
   phpmyadmin:
