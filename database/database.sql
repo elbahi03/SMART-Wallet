@@ -11,14 +11,15 @@ CREATE TABLE IF NOT EXISTS users (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
     email VARCHAR(100) NOT NULL UNIQUE,
-)
+    password VARCHAR(255) NOT NULL
+);
 
 -- create table categories : 
 CREATE TABLE IF NOT EXISTS categories (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL UNIQUE,
     description VARCHAR(255),
-    user_id INT NOT NULL,FOREIGN KEY (user_id) REFERENCES users(id)
+    user_id INT NOT NULL,FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
 -- create table transactions :
@@ -31,5 +32,5 @@ CREATE TABLE IF NOT EXISTS transactions(
     user_id INT NOT NULL,
     category_id INT NOT NULL,
     FOREIGN KEY (user_id) REFERENCES users(id),
-    FOREIGN KEY (category_id) REFERENCES categories(id)
+    FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE CASCADE
 );
