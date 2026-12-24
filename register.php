@@ -16,7 +16,7 @@
             <input type="password" name="password" require>
             <button type="submit">Creer votre compte</button>
         </form>
-        <a href="./register.php">Vous avez déjà un compte ?</a>
+        <a href="./login.php">Vous avez déjà un compte ?</a>
     </div>
 </body>
 </html>

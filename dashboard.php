@@ -1,6 +1,6 @@
 <?php
-
-
+session_start();
+$username = $_SESSION['user_name']
 
 
 ?>
@@ -13,6 +13,6 @@
     <title>Document</title>
 </head>
 <body>
-    <h1>Dashboard :</h1>
+    <h1>Dashboard <?=   htmlspecialchars($username)  ?> :</h1>
 </body>
 </html>
