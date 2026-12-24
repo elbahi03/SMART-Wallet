@@ -29,10 +29,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     ':password' => password_hash($password, PASSWORD_DEFAULT)
                 ]);
 
-            $reqq = $pdo->prepare('SELECT id FROM users WHERE email = :email');
+            $reqq = $pdo->prepare('SELECT * FROM users WHERE email = :email');
             $reqq->execute([':email' => $email]);
             $donnee_user = $reqq->fetch();
             $_SESSION['user_id'] = $donnee_user['id'];
+            $_SESSION['user_name'] = $donnee_user['name'];
             header('Location: dashboard.php');
             exit;
         }
