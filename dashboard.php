@@ -16,8 +16,8 @@ $username = $_SESSION['user_name'];
 <body>
     <h1>Dashboard </h1>
     <h2>Bonjour <?= htmlspecialchars($username)  ?>.</h2>
-    <p><a href="./incomes.php"></a>Voir votre Revenus</p>
-    <p><a href="./expenses.php"></a>Voir votre dépenses</p>
+    <p><a href="./incomes.php">Voir votre Revenus</a></p>
+    <p><a href="./expenses.php">Voir votre dépenses</a></p>
 </body>
 
 </html>
