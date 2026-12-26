@@ -123,6 +123,12 @@ $categories = $reqCat->fetchAll();
                         </form>
                     </div>
                 </td>
+                <td>
+                    <form action="transaction_delete.php" method="post" >
+                        <input type="hidden" name="id_delete" value="<?=  $transaction['id'] ?>">
+                        <button type="submit">Supprimer</button>
+                    </form>
+                </td>
             </tr>
         <?php endforeach; ?>
     </tbody>
